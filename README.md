@@ -8,11 +8,11 @@ The `original-author` branch preserves the original implementation at commit `29
 
 | Input mesh | Initial sample points |
 | :---: | :---: |
-| ![Input mesh](.asset/input_mesh.png) | ![Initial sample points](.asset/input_points.png) |
+| ![Input mesh](.assets/input_mesh.png) | ![Initial sample points](.assets/input_points.png) |
 | **Resulting mesh** | **Optimized sample points** |
-| ![Resulting mesh](.asset/res_mesh.png) | ![Optimized sample points](.asset/res_points.png) |
+| ![Resulting mesh](.assets/res_mesh.png) | ![Optimized sample points](.assets/res_points.png) |
 | **Restricted Voronoi diagram (RVD)** | **Centroidal Voronoi diagram (CVD)** |
-| ![Restricted Voronoi diagram](.asset/res_RVD.png) | ![Centroidal Voronoi diagram](.asset/res_CVD.png) |
+| ![Restricted Voronoi diagram](.assets/res_RVD.png) | ![Centroidal Voronoi diagram](.assets/res_CVD.png) |
 
 ## Build and Test
 
