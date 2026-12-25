@@ -1,114 +1,39 @@
 # LpCVT
 
-# :boom: News!
+基于 [Geolio](https://github.com/Canjia-Huang/geolio) 的曲面与体网格 LpCVT 命令行工具。算法由 Geolio 提供，本仓库维护命令行入口、构建配置和测试。原作者版本保存在 `original-author` 分支（`2965866`）。
 
-I refactored this project based on the new version of the [Geogram](https://github.com/BrunoLevy/geogram) library. This makes it no longer depend on CGAL, which was required in the original project, or on a large amount of redundant Voronoi diagram-related computation. It also makes the computation faster and more stable, while also supporting anisotropic metric alignment. Therefore, this project only provides a copy of the original version of the project code for reference. For a more modern version, see [geolio/LpCVT](https://github.com/Canjia-Huang/geolio/tree/main/src/geolio/LpCVT) for more details!
+## 构建
 
----
+需要 CMake 3.30+、支持 C++20 的编译器，以及已配置好依赖的 Geolio 源码树。默认查找同级目录 `../geolio`。本项目只链接 `Geolio::geolio`，Geogram、Eigen、CLI11 等由 Geolio 的构建配置提供。请按 Geolio 的要求准备 Geogram 并设置 `GEOGRAM_DIR`。
 
-<table>
-<tr>
-<th>Input mesh</th>
-<th>Input sample points</th>	
-</tr>
-<tr>
-<td> <img src=".pic/input_mesh.png"> </td>
-<td> <img src=".pic/input_points.png"> </td>
-</tr>
-<th>Result mesh (p=4)</th>
-<th>Result sample points (p=4)</th>
-</tr>
-<td> <img src=".pic/res_mesh.png"> </td>
-<td> <img src=".pic/res_points.png"> </td>
-</tr>
-<th>Result RVD (p=4)</th>
-<th>Result CVD (p=4)</th>
-</tr>
-<td> <img src=".pic/res_RVD.png"> </td>
-<td> <img src=".pic/res_CVD.png"> </td>
-</tr>
-</table>
-
-![MacOS](https://github.com/Bigger-and-Stronger/LpCVT/actions/workflows/macos-build.yml/badge.svg)
-![Linux](https://github.com/Bigger-and-Stronger/LpCVT/actions/workflows/linux-build.yml/badge.svg)
-
-
-This repo is a reorganization of the source code of the paper "**Lp Centroidal Voronoi Tessellation and its applications**". [[Paper]](https://dl.acm.org/doi/abs/10.1145/1778765.1778856)
-
-The original source code is from https://xueyuhanlang.github.io, and the code has been rearranged by [secantalpha](https://github.com/secantalpha), with some modifications made to ensure compatibility with CGAL 5.0 or a later version. The code of this repo is based on the version [secantalpha/LpCVT](https://github.com/secantalpha/LpCVT).
-
-If you use this code, you may need to cite the paper:
-
-```
-@article{10.1145/1778765.1778856,
-    author = {L\'{e}vy, Bruno and Liu, Yang},
-    title = {Lp Centroidal Voronoi Tessellation and its applications},
-    year = {2010},
-    issue_date = {July 2010},
-    publisher = {Association for Computing Machinery},
-    address = {New York, NY, USA},
-    volume = {29},
-    number = {4},
-    issn = {0730-0301},
-    url = {https://doi.org/10.1145/1778765.1778856},
-    doi = {10.1145/1778765.1778856},
-    month = jul,
-    articleno = {119},
-    numpages = {11},
-    keywords = {Centroidal Voronoi Tessellation, anisotropic meshing, hex-dominant meshing, quad-dominant meshing}
-}
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+./build/bin/LpCVT --help
 ```
 
-# :bulb: What did I do?
-- [x] The data files have been reorganized to make this project lighter.
-- [x] Parts of the code have been rearranged and reorganized.
-- [x] Added optimization process using LBFGS.
-- [x] Added command line applications.
-- [x] Surface curvature aligned CVT (see [geolio/LpCVT](https://github.com/Canjia-Huang/geolio/tree/main/src/geolio/LpCVT))
-- [x] Cross field aligned CVT (see [geolio/LpCVT](https://github.com/Canjia-Huang/geolio/tree/main/src/geolio/LpCVT))
-- [x] Depend on Geogram only (see [geolio/LpCVT](https://github.com/Canjia-Huang/geolio/tree/main/src/geolio/LpCVT))
+若 Geolio 位于其他位置，在配置时加入 `-DGEOLIO_DIR=/path/to/geolio`。本项目使用 Geolio 的 `third_party` 和 `src/geolio` 构建库，跳过整个 `app` 目录。已在 macOS 上使用 Geolio 提交 `afb9a3f` 验证。
 
-# :link: Requirements / dependencies
+## 使用
 
-- [Boost](https://www.boost.org)
-- [CGAL](https://www.cgal.org/index.html) (version >= 5.0)
-- [Eigen](https://eigen.tuxfamily.org/index.php?title=Main_Page)
-- [LBFGS++](https://github.com/yixuan/LBFGSpp) (already included)
-- [CLI11](https://github.com/CLIUtils/CLI11?tab=readme-ov-file#install) (already included)
+在四面体表面优化 32 个采样点，保存点集、受限 Voronoi 图和受限 Delaunay 三角网格。
 
-# :checkered_flag: Getting started
-
-```
-git clone https://github.com/Bigger-and-Stronger/LpCVT.git
+```sh
+./build/bin/LpCVT --in-mesh tests/tetra.mesh -p 4 -s 32 -m 10 \
+  --out-pts build/sites.pts --out-rvd build/rvd.geogram --out-rdt build/rdt.obj
 ```
 
-# :hammer: Build
+在四面体内部优化采样点。体模式要求输入已有四面体单元。
 
-```
-mkdir build
-cd build
-cmake ..
-make
+```sh
+./build/bin/LpCVT --in-mesh tests/tetra.mesh --volumetric \
+  -s 32 -m 10 --out-pts build/volume.pts
 ```
 
-# :computer: Usage
-
-```
-./LpCVT [OPTIONS] meshPath [ptsPath]
-```
-
-| OPTIONS | Type | Description |
-| - | - | - |
-| meshPath | TEXT: FILE | (REQUIRED) Reference mesh path |
-|  `-h, --help` | | Print this help message and exit |
-| `-p, -P` | UINT | Set L_p, p must be even, default: 2 |
-| `-v, -V` | | Calculate in volume, default: fasle |
-| `-m, -M` | UINT | Maximum number of iterations, default: 100 |
-| `-s, -S` | UINT | The number of randomly sampled points on the input mesh, default: 1e4 |
-| ptsPath | TEXT: FILE | Pts path |
-
-## Example
-
-```
-./LpCVT -p 4 -m 50 -s 20000 ../data/three_holes.obj
-```
+- `-p` 指定 2 到 16 之间的偶数，默认 2。
+- `-s` 指定初始采样数，默认 10000。传入 `--in-pts sites.pts` 可从已有点集继续优化，每行格式为 `v x y z`。
+- `-m` 指定最大 Newton 迭代次数，默认 100。
+- `-f` 接受正数，启用基于曲率方向的各向异性度量。
+- `--predicates` 可选 `fast`（默认）或 `exact`。
+- 仅写出显式指定的输出。传入已有目录时，文件名由输入网格名加上 `.res_sample.pts`、`.res_rvd.geogram` 或 `.res_rdt.obj` 生成。保存体网格的 RDT 时请显式指定支持体单元的文件名，例如 `build/volume.geogram`。

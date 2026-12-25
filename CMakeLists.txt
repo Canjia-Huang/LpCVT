@@ -1,36 +1,28 @@
-# this CMakeLists.txt is copy from https://github.com/secantalpha/LpCVT/blob/main/sources/LpCVT/CMakeLists.txt, and make some modifies
+cmake_minimum_required(VERSION 3.30)
+project(LpCVT LANGUAGES CXX)
 
-cmake_minimum_required(VERSION 3.21)
-
-project(LpCVT)
-
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
 
-find_package(Eigen3 REQUIRED)
-include_directories(${EIGEN3_INCLUDE_DIR})
-find_package(Boost REQUIRED)
-find_package(CGAL 5.0 QUIET REQUIRED COMPONENTS Core)
+if(NOT TARGET Geolio::geolio)
+    set(GEOLIO_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../geolio" CACHE PATH "Geolio source tree")
+    add_subdirectory(cmake/geolio)
+endif()
 
-file(GLOB_RECURSE SOURCES 
-    ${PROJECT_SOURCE_DIR}/src/*.h
-    ${PROJECT_SOURCE_DIR}/src/*.cpp)
+add_executable(LpCVT src/main.cpp)
+target_link_libraries(LpCVT PRIVATE Geolio::geolio)
 
-add_executable(${PROJECT_NAME} ${SOURCES})
-
-target_include_directories(${PROJECT_NAME} PRIVATE ${PROJECT_SOURCE_DIR}/src)
-target_include_directories(${PROJECT_NAME} PRIVATE ${PROJECT_SOURCE_DIR}/src/LpCVT/external)
-target_include_directories(${PROJECT_NAME} PRIVATE ${PROJECT_SOURCE_DIR}/src/LpCVT/external/LBFGSpp)
-target_include_directories(${PROJECT_NAME} PRIVATE ${GMP_INCLUDE_DIR})
-
-target_link_libraries(${PROJECT_NAME} PRIVATE CGAL::CGAL)
-
-IF(NOT ${APPLE})
-    set(GMP_DLL "${GMP_INCLUDE_DIR}/../lib/libgmp-10.dll")
-    add_custom_command(
-            TARGET ${PROJECT_NAME}
-            POST_BUILD
-            COMMAND ${CMAKE_COMMAND} -E copy_if_different ${GMP_DLL}
-            $<TARGET_FILE_DIR:LpCVT>)
-ENDIF ()
-
+include(CTest)
+if(BUILD_TESTING)
+    add_test(NAME help COMMAND LpCVT --help)
+    add_test(NAME invalid_exponent COMMAND LpCVT --in-mesh "${CMAKE_CURRENT_SOURCE_DIR}/tests/tetra.mesh" -p 3)
+    set_tests_properties(invalid_exponent PROPERTIES WILL_FAIL TRUE)
+    foreach(mode IN ITEMS surface volume)
+        add_test(NAME ${mode} COMMAND "${CMAKE_COMMAND}"
+            "-DCLI=$<TARGET_FILE:LpCVT>" "-DMODE=${mode}"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/smoke.cmake")
+    endforeach()
+endif()
