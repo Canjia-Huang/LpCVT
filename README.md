@@ -1,5 +1,7 @@
 # LpCVT
 
+[![Build and test](https://github.com/Canjia-Huang/LpCVT/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Canjia-Huang/LpCVT/actions/workflows/ci.yml)
+
 | Input mesh | Initial sample points |
 | :---: | :---: |
 | ![Input mesh](.pic/input_mesh.png) | ![Initial sample points](.pic/input_points.png) |
