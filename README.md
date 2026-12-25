@@ -14,7 +14,7 @@ The `original-author` branch preserves the original implementation at commit `29
 | **Restricted Voronoi diagram (RVD)** | **Centroidal Voronoi diagram (CVD)** |
 | ![Restricted Voronoi diagram](.pic/res_RVD.png) | ![Centroidal Voronoi diagram](.pic/res_CVD.png) |
 
-## Build and test
+## Build and Test
 
 You need CMake 3.30 or later, a C++20 compiler, and a Geolio source checkout with its dependencies configured. Follow Geolio's instructions to build Geogram and set `GEOGRAM_DIR` to the Geogram source directory.
 
