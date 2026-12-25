@@ -18,7 +18,7 @@ target_link_libraries(LpCVT PRIVATE Geolio::geolio)
 include(CTest)
 if(BUILD_TESTING)
     add_test(NAME help COMMAND LpCVT --help)
-    add_test(NAME invalid_exponent COMMAND LpCVT --in-mesh "${CMAKE_CURRENT_SOURCE_DIR}/tests/tetra.mesh" -p 3)
+    add_test(NAME invalid_exponent COMMAND LpCVT --in-mesh "${CMAKE_CURRENT_SOURCE_DIR}/data/three_holes.obj" -p 3)
     set_tests_properties(invalid_exponent PROPERTIES WILL_FAIL TRUE)
     foreach(mode IN ITEMS surface volume)
         add_test(NAME ${mode} COMMAND "${CMAKE_COMMAND}"
