@@ -13,6 +13,9 @@ if(NOT TARGET Geolio::geolio)
 endif()
 
 add_executable(LpCVT src/main.cpp)
+if(MSVC)
+    target_compile_options(LpCVT PRIVATE /utf-8)
+endif()
 target_link_libraries(LpCVT PRIVATE Geolio::geolio)
 
 include(CTest)
