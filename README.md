@@ -2,6 +2,10 @@
 
 [![Build and test](https://github.com/Canjia-Huang/LpCVT/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Canjia-Huang/LpCVT/actions/workflows/ci.yml)
 
+LpCVT is a command-line tool for computing Lp centroidal Voronoi tessellations on surfaces and in volumes. [Geolio](https://github.com/Canjia-Huang/geolio) provides the algorithms. This repository contains the CLI, build configuration, and tests.
+
+The `original-author` branch preserves the original implementation at commit `2965866`.
+
 | Input mesh | Initial sample points |
 | :---: | :---: |
 | ![Input mesh](.pic/input_mesh.png) | ![Initial sample points](.pic/input_points.png) |
@@ -9,10 +13,6 @@
 | ![Resulting mesh](.pic/res_mesh.png) | ![Optimized sample points](.pic/res_points.png) |
 | **Restricted Voronoi diagram (RVD)** | **Centroidal Voronoi diagram (CVD)** |
 | ![Restricted Voronoi diagram](.pic/res_RVD.png) | ![Centroidal Voronoi diagram](.pic/res_CVD.png) |
-
-LpCVT is a command-line tool for computing Lp centroidal Voronoi tessellations on surfaces and in volumes. [Geolio](https://github.com/Canjia-Huang/geolio) provides the algorithms. This repository contains the CLI, build configuration, and tests.
-
-The `original-author` branch preserves the original implementation at commit `2965866`.
 
 ## Build and test
 
